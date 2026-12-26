@@ -1,7 +1,7 @@
 {% set name = "quaternion" %}
 {% set pypiname = "numpy_quaternion" %}
-{% set version = "2024.0.13" %}
-{% set sha256 = "e155853fefdfb972b4674f47c30ddb12c825f3ab135a2ea14c67472905c49fd1" %}
+{% set version = "2024.0.14" %}
+{% set sha256 = "6f42d46d1b7351afbe74d3d702d873e2810fb154656068ec3512b1702dcedf23" %}
 
 package:
   name: {{ name|lower }}
@@ -15,7 +15,7 @@ source:
 build:
   skip: true  # [py<310]
   ## Could also try this, and rerender:   skip: True  # [python_impl == 'pypy']
-  number: 2
+  number: 0
   script: /bin/rm -f pyproject.toml && {{ PYTHON }} -m pip install . --no-deps --ignore-installed -vv  # [not win]
   script: del /f pyproject.toml && {{ PYTHON }} -m pip install . --no-deps --ignore-installed -vv  # [win]
 
